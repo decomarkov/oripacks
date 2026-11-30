@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ori Packs</title>
+<style>
+:root{--bg:#070b16;--surf:#0d1426;--line:#1f3a4a;--teal:#2de2c8;--gold:#ffd24a;--tx:#eaf3ff;--mut:#8fa3bd;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#12304a 0,#0a1224 40%,var(--bg) 75%);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh;padding:12px}
+main{max-width:760px;margin:0 auto}
+.nav{display:flex;align-items:center;gap:6px;border-bottom:2px solid var(--line);margin-bottom:12px;overflow-x:auto}
+.logo{background:linear-gradient(135deg,var(--teal),#3b82f6);color:#04101a;font-weight:900;padding:12px 22px;transform:skewX(-14deg);margin-inline-end:10px;white-space:nowrap}
+.logo span{display:inline-block;transform:skewX(14deg)}
+.tab{background:none;border:0;color:var(--tx);font-weight:800;font-size:16px;padding:12px 10px;cursor:pointer;white-space:nowrap}
+.tab.on{color:var(--teal);box-shadow:inset 0 -3px var(--teal)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.own{font-size:12px;color:var(--mut)}.own input{background:var(--surf);border:1px solid var(--line);color:var(--teal);border-radius:8px;padding:3px 8px;width:110px;font-size:12px}
+.pill{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:800;color:var(--gold);font-size:14px}
+.coin{display:inline-block;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2a8,var(--gold) 55%,#a8730a);vertical-align:-3px}
+.daily{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(100deg,#0f2a3a,#0b1426);border:1px solid var(--teal);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.daily b{color:var(--teal)}.daily small{display:block;color:var(--mut);margin-top:2px;font-size:12px}
+.slant{background:linear-gradient(180deg,#34f0d4,#16a58f);color:#04101a;border:0;padding:11px 18px;font-weight:900;font-size:15px;cursor:pointer;transform:skewX(-14deg);border-radius:3px}
+.slant>span{display:inline-block;transform:skewX(14deg)}
+.slant:disabled{background:#1b2638;color:#4b5b73;cursor:not-allowed}
+.slant.alt{background:#14223a;color:var(--teal);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.pack{background:linear-gradient(170deg,#101a30,#0a1020);border:1px solid var(--line);clip-path:polygon(0 0,86% 0,100% 8%,100% 100%,0 100%);padding:10px 10px 14px;text-align:center;position:relative}
+.thumb{height:130px;width:96px;margin:0 auto 10px;border:3px solid var(--gold);border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding:8px 4px;font-weight:900;font-size:14px;color:#fff;text-shadow:0 1px 4px #000a;position:relative;line-height:1.1}
+.qty{position:absolute;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;background:#070d1c;border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-weight:800}
+.qty button{background:none;border:0;color:var(--tx);font-size:20px;cursor:pointer;padding:0 6px}
+.qty .n{color:var(--teal);font-size:20px}
+.pack h2{margin:6px 0 4px;font-size:18px;line-height:1.25}
+.pack p{margin:0 0 8px;color:var(--mut);font-size:12.5px;line-height:1.4;min-height:50px}
+.price{display:inline-flex;align-items:center;gap:6px;background:#0a1222;border-inline-end:4px solid #3a4a63;padding:5px 12px;font-weight:800;font-size:15px;margin-bottom:8px}
+.pack .slant{width:100%}.pack .slant+.slant{margin-top:6px}
+details{margin-top:6px;font-size:11px;color:var(--mut);text-align:start}summary{cursor:pointer}
+table{width:100%;border-collapse:collapse}td:last-child{text-align:left;direction:ltr;color:var(--tx)}
+.ov{position:fixed;inset:0;background:#040812f2;z-index:20;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 24px;display:none}
+.ov.on{display:block}
+.ovh{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto 12px;gap:8px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:760px;margin:0 auto;perspective:900px}
+.card{width:112px;height:165px;position:relative;cursor:pointer}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.face{position:absolute;inset:0;clip-path:polygon(50% 0,100% 9%,100% 78%,50% 100%,0 78%,0 9%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.back{background:repeating-linear-gradient(45deg,#16304a,#16304a 8px,#0d1c30 8px,#0d1c30 16px);font-size:34px}
+.front{color:#1c1200;display:none}.card.flip .back{display:none}.card.flip .front{display:flex;animation:pop .45s}
+.front.t0{background:linear-gradient(160deg,#e4a566,#8a5321)}
+.front.t1{background:linear-gradient(160deg,#f4f7fb,#9aa7b8)}
+.front.t2{background:linear-gradient(160deg,#fff0a8,var(--gold) 50%,#b8860b)}
+.front.t3{background:linear-gradient(120deg,#fff,#7ff3ff 30%,#ffd24a 60%,#fff);background-size:250%;animation:sh 2.5s linear infinite}
+@keyframes sh{to{background-position:250%}}
+.card.t3{filter:drop-shadow(0 0 14px #5fe9ff)}.card.t2{filter:drop-shadow(0 0 8px #ffd24a88)}
+.rt{font-size:28px;font-weight:900;line-height:1}.ps{font-weight:800;font-size:12px}.nm{font-size:11px;font-weight:800;margin-top:6px;text-align:center;padding:0 12px;line-height:1.1}
+.row{display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.row .r{font-size:20px;font-weight:900;color:var(--gold);width:34px}.row .i{flex:1;font-size:14px}.row small{color:var(--mut);display:block}
+.row button,.mini{background:#14223a;color:var(--teal);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer}
+.hint{color:var(--mut);text-align:center;padding:20px}
+.note{font-size:11px;color:var(--mut);text-align:center;margin-top:22px}
+.tab.lime{color:#c6ff3a}.pitch{background:linear-gradient(#0f3a22,#0a2a18);border:1px solid var(--line);border-radius:14px;padding:10px}.line{display:flex;justify-content:center;gap:8px;margin:12px 0}.slot{width:72px;text-align:center;font-size:11px;background:#0d1426e6;border:1px solid var(--gold);border-radius:8px;padding:4px 2px}.slot b{display:block;font-size:20px;color:var(--gold)}.slot.e{border-color:var(--line);color:var(--mut)}
+.chest{margin-top:18px;background:linear-gradient(170deg,#2a2010,#120d05);border:1px solid #8a6a1a;border-radius:20px;padding:16px;text-align:center}.chest h2{color:#f3d27a;margin:8px 0}.chest p{color:#e8dcc0;line-height:1.6;font-size:14px;margin:0}.chest svg{width:210px;max-width:70%}.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}.chip{background:#1a1408;border:1px solid #4a3a14;border-radius:10px;padding:6px 10px;font-size:13px}.chip b{color:var(--gold)}.chip.top{border-color:var(--gold);background:#3a2808}.crow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.match{display:flex;align-items:center;gap:12px;background:linear-gradient(100deg,#101a30,#0a1020);border:1px solid var(--line);clip-path:polygon(0 0,95% 0,100% 18%,100% 100%,5% 100%,0 82%);padding:12px 16px;margin-bottom:10px}.match.last{border-color:var(--gold);background:linear-gradient(100deg,#3a2808,#0a1020)}.mr{background:linear-gradient(160deg,#fff,#cfd6e2);color:#0a0f1c;font-weight:900;font-size:26px;padding:8px 14px;transform:skewX(-8deg);min-width:62px;text-align:center}.mi{flex:1}.mi small{display:block;color:var(--mut);margin-top:4px;font-size:12px}.match .slant{padding:9px 14px}
+.mini.on{background:var(--teal);color:#04101a}
+.cf{position:fixed;top:-14px;width:8px;height:13px;z-index:60;pointer-events:none;animation:cfall 3s linear forwards}@keyframes cfall{to{transform:translateY(110vh) rotate(720deg)}}
+.inp{background:var(--surf);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:8px;width:130px;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="nav"><div class="logo"><span id="brand">ORI PACKS</span></div><button class="tab on" data-v="shop">חנות</button><button class="tab" data-v="club">המועדון שלי</button><button class="tab" data-v="squad">הרכב</button><button class="tab" data-v="games">משחקים</button><button class="tab lime" data-v="draft">דראפט 🏆</button><button class="tab lime" data-v="battle">באטל פס 🎟️</button><button class="tab" data-v="owner">👑 בעלים</button></div>
+<div class="bar"><div class="own">בעלים: <input id="owner" value="Ori" maxlength="20"></div><div style="display:flex;gap:6px"><span class="pill"><i class="coin"></i> <span id="bal"></span></span><span class="pill">🎟️ <span id="tk"></span></span></div></div>
+
+<section id="shop">
+<div class="daily" id="freebar" hidden style="border-color:var(--gold)"><div><b>🪙 מטבע ORI פעיל!</b><small>כל החנות בחינם. נשארו: <span id="freeT"></span></small></div></div>
+<div class="daily"><div><b>🎟️ כרטיס זהב יומי</b><small>פותח כל חבילה בחינם · כל 24 שעות · קבלה מובטחת</small></div><button class="slant" id="claim"><span></span></button></div>
+<div class="daily" id="evbar" hidden style="border-color:var(--gold)"></div>
+
+<div class="bar" id="psbar"><button class="mini" data-ps="def">סדר רגיל</button><button class="mini" data-ps="asc">מהזול ליקר</button><button class="mini" data-ps="desc">מהיקר לזול</button><button class="mini" data-ps="cards">לפי כמות קלפים</button></div>
+<div class="grid" id="packs"></div>
+<div class="chest"><svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg"><path d="M25 70 Q25 20 105 20 Q185 20 185 70Z" fill="#c97a2e" stroke="#3a2a1a" stroke-width="5"/><rect x="25" y="70" width="160" height="85" fill="#b5651d" stroke="#3a2a1a" stroke-width="5"/><rect x="25" y="66" width="160" height="10" fill="#4a4a52"/><rect x="92" y="58" width="26" height="30" rx="5" fill="#3a3a42"/><text x="105" y="132" text-anchor="middle" font-size="44" font-weight="900" fill="#e8b923" stroke="#5a3a08" stroke-width="2" font-family="Georgia,serif">ORI</text><circle cx="178" cy="34" r="22" fill="#ffd24a" stroke="#a8730a" stroke-width="4"/><text x="178" y="43" text-anchor="middle" font-size="26" font-weight="900" fill="#8a5a05" font-family="Georgia,serif">O</text></svg>
+<h2>תיבת ORI 🗝️</h2>
+<p>בתוך התיבה מסתתר מטבע ORI האגדי. הסיכוי להוציא אותו: 0.000000001% (אחד מתוך 100 מיליארד). אם לא יוצא, מקבלים פרס אחד (הסיכויים למטה הם בהינתן שהמטבע לא יצא):</p>
+<div class="chips"><span class="chip">חבילת אגדות <b>30%</b></span><span class="chip">300,000 🪙 <b>45%</b></span><span class="chip">חבילה עילית <b>9%</b></span><span class="chip">900,000 🪙 <b>15%</b></span><span class="chip">2,500,000 🪙 <b>1%</b></span><span class="chip top">מטבע ORI <b>0.000000001%</b></span></div>
+<div class="crow"><button class="slant" id="chestBtn" hidden><span>פתיחת תיבה</span></button><span class="price" id="chestPrice"></span></div></div>
+<div id="wheel" style="margin-top:18px;background:linear-gradient(170deg,#101a30,#0a1020);border:1px solid var(--line);border-radius:16px;padding:12px"></div>
+<div class="daily" style="margin-top:18px"><div style="flex:1"><b>🎁 יש לך קוד?</b><small id="codemsg">הכנס קוד שקיבלת מהבעלים</small></div><span><input class="inp" id="codein" placeholder="ORI-..." style="width:130px"> <button class="slant" id="coder"><span>מימוש</span></button></span></div>
+</section>
+
+<section id="club" hidden>
+<div class="bar"><b id="cnt"></b><button class="mini" id="sellLow">מכור הכל מתחת ל-75</button></div>
+<div id="list"></div>
+</section>
+<section id="squad" hidden><div class="bar"><b>ההרכב הטוב ביותר שלך (1-4-3-2-1)</b><b id="tr" style="color:var(--gold)"></b></div><div class="pitch" id="pitch"></div></section>
+<section id="soon" hidden><div class="hint">בקרוב…</div></section>
+<section id="games" hidden></section><section id="battle" hidden></section><section id="draft" hidden></section><section id="adm" hidden></section>
+<p class="note">כל המטבעות וירטואליים ואין להם ערך כספי. השחקנים בדויים. הסיכויים בכל חבילה הם אלה שהקוד מפעיל בפועל, לכל קלף בנפרד.</p>
+</main>
+
+<div class="ov" id="ov">
+ <div class="ovh"><b id="ovt" style="font-size:18px"></b><span><button class="mini" id="all">חשוף הכל</button> <button class="mini" id="close">סגור</button></span></div>
+ <div class="cards" id="cards"></div>
+</div>
+
+<script>
+const PACKS=[
+{n:"חבילה עילית",d:"קלף אחד, 90 ומעלה. מובטח. הדירוגים הגבוהים באמת נדירים במיוחד.",k:1,p:300000,b:[[90,92,70],[93,95,24],[96,99,6]],c:"#ffe27a,#9a6a05"},
+{n:"חבילת אגדות",d:"קלף אחד, 88 ומעלה. מובטח. 90 ומעלה נדיר (35%).",k:1,p:180000,b:[[88,89,65],[90,94,28],[95,99,7]],c:"#c4a6ff,#5b3fd0"},
+{n:"חבילת כוכבים",d:"קלף אחד בין 85 ל-95: 55% בין 85 ל-87, 35% בין 88 ל-90, 10% בין 91 ל-95.",k:1,p:90000,b:[[85,87,55],[88,90,35],[91,95,10]],c:"#ff9a52,#c4521a"},
+{n:"חבילת עילית 10",d:"10 קלפים בחבילה אחת! כל קלף 90 ומעלה. סיכוי ל-99: אחד מתוך 5,000 לקלף.",k:10,tk:20,p:3000000,b:[[90,92,72],[93,95,25],[96,98,2.98],[99,99,0.02]],c:"#2a2a2e,#000000"},
+{n:"חבילת בסיס",d:"3 קלפים בחבילה אחת, בין 65 ל-79.",k:3,p:5000,b:[[65,69,60],[70,74,30],[75,79,10]],c:"#cd8a45,#6b3f12"},
+{n:"חבילת זהב",d:"5 קלפים בחבילה אחת, 75 ומעלה.",k:5,p:25000,b:[[75,79,45],[80,84,30],[85,89,15],[90,94,8],[95,99,2]],c:"#ffd24a,#9a6a05"},
+{n:"חבילת סטרימרים פלוס",d:"קלף אחד, 85 ומעלה. מובטח. השחקנים הכי טובים נדירים.",k:1,p:75000,b:[[85,89,70],[90,94,25],[95,99,5]],c:"#2de2e6,#e0457b"},
+{n:"חבילת יוצרים פלוס",d:"קלף אחד, 85 ומעלה. מובטח. השחקנים הכי טובים נדירים.",k:1,p:75000,b:[[85,89,70],[90,94,25],[95,99,5]],c:"#e0452f,#7a1410"},
+{n:"חבילת זוג אגדות",d:"2 קלפים בחבילה אחת. כל קלף 88 ומעלה.",k:2,p:330000,b:[[88,91,70],[92,95,25],[96,99,5]],c:"#ffffff,#5b3fd0"},
+{n:"חבילת זוג מקצוענים",d:"2 קלפים בחבילה אחת. כל קלף בין 80 ל-90.",k:2,p:75000,b:[[80,90,100]],c:"#3fd68f,#1f6b4a"}];
+const REAL=[["ליונל מסי",99,"חלוץ","🇦🇷"],["כריסטיאנו רונאלדו",99,"חלוץ","🇵🇹"],["קיליאן אמבפה",97,"חלוץ","🇫🇷"],["ארלינג הולאנד",97,"חלוץ","🇳🇴"],["לאמין ימאל",96,"כנף","🇪🇸"],["ויניסיוס ג׳וניור",96,"כנף","🇧🇷"],["ניימאר",99,"כנף","🇧🇷"],["ג׳וד בלינגהאם",95,"קשר","🇬🇧"],["הארי קיין",94,"חלוץ","🇬🇧"],["רודרי",94,"קשר","🇪🇸"],["קווין דה בראיינה",94,"קשר","🇧🇪"],["פדרי",93,"קשר","🇪🇸"],["לאוטרו מרטינס",92,"חלוץ","🇦🇷"],["ג׳מאל מוסיאלה",92,"קשר","🇩🇪"],["בוקאיו סאקה",92,"כנף","🇬🇧"],["לוקה מודריץ׳",91,"קשר","🇭🇷"],["ראפיניה",99,"כנף","🇧🇷"],["סון הונג מין",90,"כנף","🇰🇷"],["וירג׳יל ואן דייק",90,"מגן","🇳🇱"],["תיבו קורטואה",90,"שוער","🇧🇪"],["אליסון",90,"שוער","🇧🇷"],["פלוריאן וירץ",89,"קשר","🇩🇪"],["ג׳ושוע קימיך",89,"קשר","🇩🇪"],["אוסמן דמבלה",89,"כנף","🇫🇷"],["ניקולו ברלה",88,"קשר","🇮🇹"],["טרנט אלכסנדר-ארנולד",88,"מגן","🇬🇧"],["מרטין אודגור",88,"קשר","🇳🇴"],["רפאל ליאו",87,"כנף","🇵🇹"],["גאבי",86,"קשר","🇪🇸"],["אורליין צ׳ואמני",86,"קשר","🇫🇷"],["ניקו שלוטרבק",99,"מגן","🇩🇪"],["דקלן רייס",99,"קשר","🇬🇧"],["ויטיניה",99,"קשר","🇵🇹"],["סנדרו טונאלי",85,"קשר","🇮🇹"],["חביצ׳ה קוואראצחליה",84,"כנף","🇬🇪"],["אלכסיס מק אליסטר",83,"קשר","🇦🇷"],["דנזל דומפריס",82,"מגן","🇳🇱"],["אנגולו קאנטה",79,"קשר","🇫🇷"],["ראחים סטרלינג",79,"כנף","🇬🇧"],["רומלו לוקאקו",78,"חלוץ","🇧🇪"],["פול פוגבה",77,"קשר","🇫🇷"],["אנחל די מריה",76,"כנף","🇦🇷"]];
+const FN=["יובל","נועם","אורי","דניאל","איתן","רועי","תומר","עידו","ליאור","גל","אלון","מאור"],LN=["כהן","לוי","ברק","שמש","דגן","אביב","רון","פלד","זהבי","סער","נחום","הדר"],PS=["חלוץ","קשר","מגן","שוער","כנף"];
+const DAY=864e5,KEY="goldpacks_v4";
+let S={bal:3000000,tk:1,last:0,free:0,club:[],id:1},Q=PACKS.map(()=>1);
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString("en-US"),pk=a=>a[Math.floor(Math.random()*a.length)];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const free=()=>S.free>Date.now(),val=r=>Math.round((r-60)*(r-60)*20),tier=r=>r>=92?3:r>=85?2:r>=75?1:0;
+function mk(p){let x=Math.random()*100,a=0,bd=p.b[0];for(const b of p.b){a+=b[2];if(x<a){bd=b;break}}
+ const cand=REAL.filter(z=>z[1]>=bd[0]&&z[1]<=bd[1]);if(cand.length){const z=pk(cand);return{id:S.id++,r:z[1],n:z[0],p:z[2],fl:z[3]}}
+ const r=bd[0]+Math.floor(Math.random()*(bd[1]-bd[0]+1));return{id:S.id++,r,n:pk(FN)+" "+pk(LN),p:pk(PS),fl:"⚽"}}
+const cardHTML=c=>{const t=tier(c.r);return`<div class="card t${t}"><div class="face back">⚽</div><div class="face front t${t}"><div class="rt">${c.r}</div><div class="ps">${c.p}</div>${av(c)}<div class="nm">${c.n}</div></div></div>`};
+function shop(){
+ $("packs").innerHTML=ordIdx().map(i=>{const p=PACKS[i],cost=free()?0:Math.round(p.p*Q[i]*evF());return`<div class="pack"><div class="thumb" style="background:linear-gradient(160deg,${p.c})"><div class="qty"><button data-i="${i}" data-d="-1">−</button><span class="n">${Q[i]}</span><span>×</span><button data-i="${i}" data-d="1">+</button></div>${p.n.replace("חבילת ","")}</div>
+ <h2>${p.n}</h2><p>${p.d}</p><div class="price">${cost?f(cost):"חינם"} <i class="coin"></i></div>
+ <button class="slant" data-o="${i}" data-m="c" ${S.bal<cost?"disabled":""}><span>פתיחה</span></button>
+ <button class="slant alt" data-o="${i}" data-m="t" ${S.tk<(p.tk||1)?"disabled":""}><span>🎟️ פתח ב-${p.tk||1} ${(p.tk||1)>1?"כרטיסים":"כרטיס"}</span></button>
+ <details><summary>סיכויים</summary><table>${p.b.map(b=>`<tr><td>${b[0]}–${b[1]}</td><td>${b[2]}%</td></tr>`).join("")}</table></details></div>`}).join("");
+ document.querySelectorAll(".qty button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;Q[i]=Math.min(10,Math.max(1,Q[i]+ +b.dataset.d));shop()});
+ document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>open(+b.dataset.o,b.dataset.m));
+ $("bal").textContent=f(S.bal);$("tk").textContent=S.tk;chestUI();psUI();evUI();
+}
+function open(i,m){
+ const p=PACKS[i];let n=Q[i];
+ if(m==="t"){const tc=p.tk||1;if(S.tk<tc)return;S.tk-=tc;n=1}else{const c=free()?0:Math.round(p.p*n*evF());if(S.bal<c)return;S.bal-=c}
+ const cs=[];for(let j=0;j<n*p.k;j++)cs.push(mk(p));
+ S.club.push(...cs);save();
+ $("ovt").textContent=p.n+(n>1?" ×"+n:"");$("cards").innerHTML=cs.map(cardHTML).join("");
+ document.querySelectorAll("#cards .card").forEach(c=>c.onclick=()=>c.classList.add("flip"));
+ $("all").hidden=false;$("ov").classList.add("on");$("ov").scrollTop=0;shop();clubV();
+}
+function clubV(){
+ const L=[...S.club].sort((a,b)=>b.r-a.r);$("cnt").textContent=`שחקנים במועדון: ${L.length}`;
+ $("list").innerHTML=L.map(c=>`<div class="row"><div class="r">${c.r}</div><div class="i">${c.n}<small>${c.p}</small></div><button data-id="${c.id}">מכור ${f(val(c.r))}</button></div>`).join("")||'<div class="hint">עדיין אין שחקנים. פתח חבילה בחנות.</div>';
+ document.querySelectorAll("#list button").forEach(b=>b.onclick=()=>{const c=S.club.find(x=>x.id==b.dataset.id);if(!c)return;S.bal+=val(c.r);S.club=S.club.filter(x=>x!==c);save();shop();clubV()});
+}
+$("all").onclick=()=>document.querySelectorAll("#cards .card").forEach((c,i)=>setTimeout(()=>c.classList.add("flip"),i*150));
+$("close").onclick=()=>$("ov").classList.remove("on");
+$("sellLow").onclick=()=>{const low=S.club.filter(c=>c.r<75);if(!low.length)return;S.bal+=low.reduce((s,c)=>s+val(c.r),0);S.club=S.club.filter(c=>c.r>=75);save();shop();clubV()};
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));const v=t.dataset.v;$("shop").hidden=v!=="shop";$("club").hidden=v!=="club";$("squad").hidden=v!=="squad";$("games").hidden=v!=="games";$("battle").hidden=v!=="battle";$("draft").hidden=v!=="draft";$("adm").hidden=v!=="owner";$("soon").hidden=true;if(v==="squad")squadV();if(v==="games")gamesV();if(v==="battle")battleV();if(v==="draft")draftV();if(v==="owner")admV()});
+$("claim").onclick=()=>{if(Date.now()-S.last>=DAY){S.tk++;S.last=Date.now();save();shop();tick()}};
+function tick(){const left=S.last+DAY-Date.now(),b=$("claim"),s=b.firstElementChild;
+ if(left<=0){b.disabled=false;s.textContent="קבל כרטיס"}
+ else{b.disabled=true;const h=Math.floor(left/36e5),m=Math.floor(left%36e5/6e4),x=Math.floor(left%6e4/1e3);s.textContent=`עוד ${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`}}
+$("owner").oninput=e=>{const v=e.target.value.trim();$("brand").textContent=v?v.toUpperCase()+" PACKS":"ORI PACKS"};
+function squadV(){const F=[["חלוץ",1],["כנף",2],["קשר",3],["מגן",4],["שוער",1]];let sum=0,n=0;
+ $("pitch").innerHTML=F.map(([p,k])=>{const L=S.club.filter(c=>c.p===p).sort((a,b)=>b.r-a.r).slice(0,k);return'<div class="line">'+Array.from({length:k},(_,i)=>{const c=L[i];if(!c)return'<div class="slot e"><b>—</b>'+p+'</div>';sum+=c.r;n++;return'<div class="slot"><b>'+c.r+'</b>'+c.n+'<br>'+p+'</div>'}).join("")+'</div>'}).join("");
+ $("tr").textContent=n?"דירוג קבוצה: "+Math.round(sum/11):""}
+const CP=[[30,"pack",1,"חבילת אגדות"],[45,"coin",300000],[9,"pack",0,"חבילה עילית"],[15,"coin",900000],[1,"coin",2500000]];
+function chestUI(){const c=1e6;$("chestPrice").innerHTML=f(c)+' <i class="coin"></i>';$("chestBtn").disabled=S.bal<c}
+function showMsg(t,h){$("ovt").textContent=t;$("cards").innerHTML=h;$("all").hidden=true;$("ov").classList.add("on");save();shop();clubV()}
+function showCards(t,cs){S.club.push(...cs);save();$("ovt").textContent=t;$("cards").innerHTML=cs.map(cardHTML).join("");document.querySelectorAll("#cards .card").forEach(c=>c.onclick=()=>c.classList.add("flip"));$("all").hidden=false;$("ov").classList.add("on");$("ov").scrollTop=0;shop();clubV()}
+$("chestBtn").onclick=()=>{const c=1e6;if(S.bal<c)return;S.bal-=c;
+ if(Math.random()<1e-11){S.free=Date.now()+48*36e5;showMsg("מטבע ORI האגדי!",'<div class="hint" style="color:var(--gold);font-size:22px;font-weight:800">🪙 מטבע ORI<br>כל החנות בחינם ל-48 שעות</div>');return}
+ let x=Math.random()*100,a=0,z=CP[0];for(const y of CP){a+=y[0];if(x<a){z=y;break}}
+ if(z[1]==="coin"){S.bal+=z[2];showMsg("פרס מהתיבה",'<div class="hint" style="color:var(--gold);font-size:26px;font-weight:800">+'+f(z[2])+' 🪙</div>')}
+ else{const p=PACKS[z[2]];showCards("פרס מהתיבה: "+z[3],Array.from({length:p.k},()=>mk(p)))}};
+new MutationObserver(()=>document.querySelectorAll("#cards .card").forEach((c,i)=>setTimeout(()=>c.classList.add("flip"),150+Math.min(i*150,2000)))).observe($("cards"),{childList:true});
+const OPP=[["נאפולי",87,2400],["ברצלונה",88,2500],["אתלטיקו מדריד",89,3000],["מנצ׳סטר סיטי",90,3500],["יובנטוס",91,3800],["ליברפול",92,4200],["ארסנל",93,5000],["אינטר",94,6000],["ריאל מדריד",95,8000],["דורטמונד",99,10000]];
+const FORM=[["חלוץ",1],["כנף",2],["קשר",3],["מגן",4],["שוער",1]];
+function myTeam(){const t=[];FORM.forEach(([p,k])=>t.push(...S.club.filter(c=>c.p===p).sort((a,b)=>b.r-a.r).slice(0,k)));return{n:t.length,avg:t.length?Math.round(t.reduce((s,c)=>s+c.r,0)/t.length):0}}
+function odds(avg,r){const pw=1/(1+Math.exp(-(avg-r)/3)),pd=.25*(1-Math.abs(2*pw-1));return[(1-pd)*pw,pd]}
+function gamesV(){const t=myTeam();
+ $("games").innerHTML='<div class="bar"><button class="slant'+(gm==="self"?'':' alt')+'" data-gm="self"><span>🎮 לשחק בעצמי</span></button><button class="slant'+(gm==="auto"?'':' alt')+'" data-gm="auto"><span>⚡ משחק אוטומטי</span></button></div><div class="bar"><span class="pill">ניצחונות '+(S.w||0)+'</span><span class="pill">תיקו '+(S.d||0)+'</span><span class="pill">הפסדים '+(S.l||0)+'</span><span class="pill">הרכב '+t.n+'/11 · '+t.avg+'</span></div>'+(t.n<11?'<div class="hint">אי אפשר לשחק עם הרכב לא מלא. יש לך '+t.n+' מתוך 11 שחקנים. פתח חבילות כדי להשלים.</div>':'')+OPP.map((o,i)=>'<div class="match"><div class="mr">'+o[1]+'</div><div class="mi"><b>'+o[0]+'</b><small>ניצחון: '+f(o[2])+'+ <i class="coin"></i>'+(t.n>=11?' · סיכוי לניצחון '+Math.round(odds(t.avg,o[1])[0]*100)+'%':'')+'</small></div><button class="slant" data-g="'+i+'" '+(t.n<11?'disabled':'')+'><span>שחק</span></button></div>').join("");
+ document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>gm==="self"?selfStart(+b.dataset.g):play(+b.dataset.g));document.querySelectorAll("[data-gm]").forEach(b=>b.onclick=()=>{gm=b.dataset.gm;gamesV()})}
+function play(i){const o=OPP[i],t=myTeam();if(t.n<11)return;const[pw,pd]=odds(t.avg,o[1]),x=Math.random(),res=x<pw?"w":x<pw+pd?"d":"l",g=Math.floor(Math.random()*3);let a,b;
+ if(res==="w"){a=g+1;b=Math.floor(Math.random()*a)}else if(res==="l"){b=g+1;a=Math.floor(Math.random()*b)}else{a=b=g}
+ const rew=res==="w"?o[2]:res==="d"?Math.round(o[2]/4):0;S.bal+=rew;S[res]=(S[res]||0)+1;save();
+ showMsg(res==="w"?"ניצחון! 🏆":res==="d"?"תיקו":"הפסד",'<div class="hint" style="font-size:24px;color:var(--tx);font-weight:800">'+a+' - '+b+'<br>'+o[0]+'</div><div class="hint" style="color:var(--gold);font-size:20px">'+(rew?'+'+f(rew)+' 🪙':'בלי פרס')+'</div>');gamesV()}
+const BP=[[1,"coin",50000],[3,"ticket",1],[5,"pack",4],[8,"coin",200000],[10,"player","פדרי"],[12,"pack",5],[15,"player","דקלן רייס"],[18,"pack",2],[22,"coin",500000],[26,"pack",0],[30,"pack",1],[35,"player","ויטיניה"],[40,"player","לאמין ימאל"]];
+function bpText(r){return r[1]==="coin"?f(r[2])+" 🪙":r[1]==="ticket"?"🎟️ כרטיס זהב":r[1]==="pack"?PACKS[r[2]].n:"👑 "+r[2]+" ("+((REAL.find(z=>z[0]===r[2])||[0,"?"])[1])+")"}
+function battleV(){const w=S.w||0,cl=S.cl||[];
+ $("battle").innerHTML='<div class="bar"><b>באטל פס</b><span class="pill">ניצחונות: '+w+'</span></div><div class="hint" style="padding:4px 0 12px">נצח במשחקים כדי להתקדם. בשלב האחרון מחכה לאמין ימאל!</div>'+BP.map((r,i)=>{const ok=w>=r[0],got=cl.includes(i);return'<div class="match'+(i===BP.length-1?' last':'')+'"><div class="mr">'+r[0]+'</div><div class="mi"><b>'+bpText(r)+'</b><small>'+(got?'נאסף ✓':ok?'מוכן לאיסוף':'נדרשים '+r[0]+' ניצחונות')+'</small></div><button class="slant" data-b="'+i+'" '+(ok&&!got?'':'disabled')+'><span>'+(got?'✓':ok?'קבל':'🔒')+'</span></button></div>'}).join("");
+ document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>claimBP(+b.dataset.b))}
+function claimBP(i){const r=BP[i];S.cl=S.cl||[];if((S.w||0)<r[0]||S.cl.includes(i))return;S.cl.push(i);
+ if(r[1]==="coin"){S.bal+=r[2];showMsg("באטל פס",'<div class="hint" style="color:var(--gold);font-size:26px;font-weight:800">+'+f(r[2])+' 🪙</div>')}
+ else if(r[1]==="ticket"){S.tk++;showMsg("באטל פס",'<div class="hint" style="color:var(--gold);font-size:26px;font-weight:800">🎟️ כרטיס זהב</div>')}
+ else if(r[1]==="player"){const z=REAL.find(q=>q[0]===r[2]);showCards("באטל פס: "+z[0]+" 👑",[{id:S.id++,r:z[1],n:z[0],p:z[2],fl:z[3]}])}
+ else if(r[1]==="pack"){const p=PACKS[r[2]];showCards("באטל פס: "+p.n,Array.from({length:p.k},()=>mk(p)))}
+ else{showCards("לאמין ימאל הוא שלך! 👑",[{id:S.id++,r:96,n:"לאמין ימאל",p:"כנף",fl:"🇪🇸"}])}
+ save();shop();battleV()}
+const KIT={"🇦🇷":"#75aadb","🇵🇹":"#c8102e","🇫🇷":"#1d4ed8","🇳🇴":"#c8102e","🇪🇸":"#c8102e","🇧🇷":"#f5d90a","🇬🇧":"#f4f4f4","🇧🇪":"#c8102e","🇪🇬":"#c8102e","🇩🇪":"#f1f1f1","🇭🇷":"#d62828","🇰🇷":"#d62828","🇳🇱":"#f97316","🇲🇦":"#c1272d","🇮🇹":"#1e66d0","🇬🇪":"#f1f1f1"};
+function av(c){if(S.photos&&S.photos[c.n])return'<img src="'+S.photos[c.n]+'" style="width:64px;height:54px;object-fit:cover;border-radius:8px;display:block"><div style="font-size:14px;line-height:1">'+(c.fl||"⚽")+'</div>';const k=KIT[c.fl]||"#5b6b82";return'<svg viewBox="0 0 60 46" width="64" height="50"><path d="M4 46C6 32 16 28 30 28s24 4 26 18Z" fill="'+k+'" stroke="#0006" stroke-width="1.5"/><rect x="25" y="22" width="10" height="8" fill="#d9a07c"/><circle cx="30" cy="14" r="11" fill="#e3b08f"/><path d="M19 12C19 3 41 3 41 12 37 8 23 8 19 12Z" fill="#2a1a10"/></svg><div style="font-size:16px;line-height:1">'+(c.fl||"⚽")+'</div>'}
+let D=null;const DS=["שוער","מגן","מגן","מגן","מגן","קשר","קשר","קשר","חלוץ","כנף","כנף"],DC=1e5;
+function dopts(i){const pos=DS[i],used=D.t.map(c=>c.n);let pool=REAL.filter(z=>z[2]===pos&&!used.includes(z[0])).map(z=>({id:0,n:z[0],r:z[1],p:z[2],fl:z[3]})).sort(()=>Math.random()-.5).slice(0,3);
+ while(pool.length<3)pool.push({id:0,n:pk(FN)+" "+pk(LN),r:72+Math.floor(Math.random()*12),p:pos,fl:"⚽"});return pool}
+function draftV(){const el=$("draft");
+ if(!D){el.innerHTML='<div class="bar"><b>דראפט 🏆</b></div><div class="hint">דראפט לבד: בונים הרכב של 11 עמדות. בכל שלב בוחרים שחקן אחד מתוך 3, ואז משחקים עם ההרכב: נצח 4 משחקים לפני שתפסיד 2 וקבל 500,000 מטבעות.</div><div style="text-align:center"><button class="slant" id="dstart" '+(S.bal<DC&&!free()?'disabled':'')+'><span>התחל דראפט · '+(free()?'חינם':f(DC)+' 🪙')+'</span></button></div>';
+  $("dstart").onclick=()=>{const c=free()?0:DC;if(S.bal<c)return;S.bal-=c;save();shop();D={i:0,t:[]};D.o=dopts(0);draftV()};return}
+ if(D.play){playV();return}
+ if(D.done){const d=D.done;el.innerHTML='<div class="bar"><b>ההרכב שלך</b><span class="pill">דירוג '+d.avg+'</span></div><div class="hint" style="color:var(--gold);font-size:22px;font-weight:800">'+(d.rew?'+'+f(d.rew)+' 🪙':'בלי פרס')+'</div>'+D.t.map(c=>'<div class="row"><div class="r">'+c.r+'</div><div class="i">'+c.fl+' '+c.n+'<small>'+c.p+'</small></div></div>').join("")+'<div style="text-align:center;margin-top:10px"><button class="slant" id="dnew"><span>דראפט חדש</span></button></div>';
+  $("dnew").onclick=()=>{D=null;draftV()};return}
+ el.innerHTML='<div class="bar"><b>בחר '+DS[D.i]+'</b><span class="pill">'+(D.i+1)+'/11</span></div><div class="cards" id="dopts">'+D.o.map(c=>cardHTML(c).replace('class="card ','class="card flip ')).join("")+'</div><div class="hint">נבחרו עד כה: '+(D.t.map(c=>c.n).join(", ")||"—")+'</div>';
+ document.querySelectorAll("#dopts .card").forEach((e,k)=>e.onclick=()=>{D.t.push(D.o[k]);D.i++;
+  if(D.i>=11){const avg=Math.round(D.t.reduce((s,c)=>s+c.r,0)/11);D.play={avg,w:0,l:0,g:0,log:[],end:0}}else D.o=dopts(D.i);draftV()})}
+const DOP=[0,2,4,6,8];
+function playV(){const P=D.play,el=$("draft"),o=OPP[DOP[Math.min(P.g,4)]];
+ el.innerHTML='<div class="bar"><b>משחקי הדראפט</b><span class="pill">דירוג הרכב '+P.avg+'</span></div><div class="bar"><span class="pill">ניצחונות '+P.w+'/4</span><span class="pill">הפסדים '+P.l+'/2</span></div><div class="hint">נצח 4 משחקים לפני שתפסיד 2 וקבל 500,000 🪙</div>'+P.log.map(x=>'<div class="row"><div class="i">'+x+'</div></div>').join("")+(P.end?'<div class="hint" style="font-size:20px;color:var(--gold);font-weight:800">'+(P.end===1?'ניצחת בדראפט! +500,000 🪙':'הדראפט הסתיים. ניצחונות: '+P.w)+'</div><div style="text-align:center"><button class="slant" id="dnew"><span>דראפט חדש</span></button></div>':'<div class="match"><div class="mr">'+o[1]+'</div><div class="mi"><b>'+o[0]+'</b><small>משחק '+(P.g+1)+' · סיכוי לניצחון '+Math.round(odds(P.avg,o[1])[0]*100)+'%</small></div><button class="slant" id="dgo"><span>שחק</span></button></div>');
+ if(P.end)$("dnew").onclick=()=>{D=null;draftV()};else $("dgo").onclick=dplay}
+function dplay(){const P=D.play,o=OPP[DOP[Math.min(P.g,4)]],[pw,pd]=odds(P.avg,o[1]),x=Math.random();
+ let res=x<pw?"w":x<pw+pd?"d":"l",pen=res==="d";if(pen)res=Math.random()<.5?"w":"l";
+ const g=Math.floor(Math.random()*3);let a,b;if(res==="w"){a=g+1;b=Math.floor(Math.random()*a)}else{b=g+1;a=Math.floor(Math.random()*b)}
+ if(pen){a=b=g}
+ P.g++;if(res==="w")P.w++;else P.l++;
+ P.log.push((res==="w"?"✅ ":"❌ ")+o[0]+" "+a+"-"+b+(pen?" (פנדלים)":""));
+ if(P.w>=4){P.end=1;S.bal+=5e5;save();shop()}else if(P.l>=2)P.end=2;
+ draftV()}
+let gm="auto",SP=null,admOK=false;const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const DEFP=PACKS.map(p=>p.p);if(S.prices)PACKS.forEach((p,i)=>{if(S.prices[i]!=null)p.p=S.prices[i]});
+function selfStart(i){const t=myTeam();if(t.n<11)return;SP={i,k:0,a:0,b:0,msg:"",avg:t.avg};spV()}
+function spV(){const s=SP,o=OPP[s.i],att=s.k%2===0;
+ showMsg(o[0]+" ("+o[1]+") • ההרכב שלך "+s.avg,'<div style="width:100%;text-align:center"><div style="font-size:34px;font-weight:900">'+s.a+' - '+s.b+'</div><div class="hint">'+(att?'⚽ התקפה: בחר לאן לבעוט':'🧤 הגנה: בחר לאן לקפוץ')+' · סיבוב '+(Math.floor(s.k/2)+1)+'/5</div><div>'+["⬅️ שמאל","⬆️ מרכז","➡️ ימין"].map((t,d)=>'<button class="slant" style="margin:6px" onclick="spPick('+d+')"><span>'+t+'</span></button>').join("")+'</div><div class="hint" style="color:var(--gold);font-size:18px">'+s.msg+'</div></div>')}
+function spPick(d){const s=SP;if(!s)return;const o=OPP[s.i],att=s.k%2===0,r=Math.floor(Math.random()*3);let goal;
+ if(att){goal=d!==r&&Math.random()<clamp(.55+(s.avg-o[1])/50,.25,.9);if(goal)s.a++;s.msg=goal?"⚽ גול!":(d===r?"🧤 השוער עצר":"הכדור יצא החוצה")}
+ else{goal=d!==r&&Math.random()<clamp(.55+(o[1]-s.avg)/50,.25,.9);if(goal)s.b++;s.msg=goal?"😬 ספגת גול":(d===r?"🧤 עצרת!":"הם החטיאו")}
+ s.k++;if(s.k<10){spV();return}
+ const res=s.a>s.b?"w":s.a<s.b?"l":"d",rew=res==="w"?o[2]:res==="d"?Math.round(o[2]/4):0;S.bal+=rew;S[res]=(S[res]||0)+1;save();
+ showMsg(res==="w"?"ניצחון! 🏆":res==="d"?"תיקו":"הפסד",'<div class="hint" style="font-size:26px;color:var(--tx);font-weight:800">'+s.a+' - '+s.b+'<br>'+o[0]+'</div><div class="hint" style="color:var(--gold);font-size:20px">'+(rew?'+'+f(rew)+' 🪙':'בלי פרס')+'</div>');SP=null;gamesV()}
+function addP(z){S.club.push({id:S.id++,r:z[1],n:z[0],p:z[2],fl:z[3]})}
+function admV(){admBase();admX();admY();admZ()}
+function admBase(){const el=$("adm");
+ if(!admOK){el.innerHTML='<div class="bar"><b>👑 פאנל בעלים</b></div><div class="hint">'+(S.pin?'הכנס קוד בעלים':'קבע קוד בעלים (נשמר בדפדפן הזה)')+'</div><div style="text-align:center"><input id="pin" type="password" class="inp" placeholder="קוד"> <button class="slant" id="pinb"><span>'+(S.pin?'כניסה':'שמור')+'</span></button></div>';
+  $("pinb").onclick=()=>{const v=$("pin").value.trim();if(!v)return;if(!S.pin){S.pin=v;save();admOK=true}else if(v===S.pin)admOK=true;else{$("pin").value="";$("pin").placeholder="קוד שגוי";return}admV()};return}
+ el.innerHTML='<div class="bar"><b>👑 פאנל בעלים</b><button class="mini" id="alock">נעל</button></div>'
+ +'<div class="bar"><span class="pill">יתרה: '+f(S.bal)+'</span><span><input class="inp" id="acoin" type="number" placeholder="קבע יתרה"> <button class="mini" id="aset">קבע</button></span></div>'
+ +'<div class="bar"><button class="mini" data-a="c1">+1,000,000 🪙</button><button class="mini" data-a="c10">+10,000,000 🪙</button><button class="mini" data-a="t1">+10 🎟️</button><button class="mini" data-a="fr">חנות חינם 48 שעות</button><button class="mini" data-a="nf">בטל חינם</button></div>'
+ +'<h3 style="color:var(--teal)">הוסף שחקן למועדון</h3><div class="bar"><select class="inp" id="apl" style="width:210px">'+REAL.map((z,i)=>'<option value="'+i+'">'+z[0]+' ('+z[1]+')</option>').join("")+'</select><span><button class="mini" id="apladd">הוסף</button> <button class="mini" id="aplall">הוסף את כולם</button></span></div>'
+ +'<h3 style="color:var(--teal)">מחירי חבילות</h3>'+PACKS.map((p,i)=>'<div class="row"><div class="i">'+p.n+'</div><input class="inp" style="width:120px" type="number" data-pr="'+i+'" value="'+p.p+'"></div>').join("")+'<div class="bar"><button class="mini" id="aprs">שמור מחירים</button><button class="mini" id="arst">איפוס כל הנתונים</button></div>';
+ $("alock").onclick=()=>{admOK=false;admV()};
+ $("aset").onclick=()=>{const v=Math.floor(+$("acoin").value);if(isNaN(v)||v<0)return;S.bal=v;save();shop();admV()};
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==="c1")S.bal+=1e6;if(a==="c10")S.bal+=1e7;if(a==="t1")S.tk+=10;if(a==="fr")S.free=Date.now()+48*36e5;if(a==="nf")S.free=0;save();shop();admV()});
+ $("apladd").onclick=()=>{addP(REAL[+$("apl").value]);save();clubV();$("apladd").textContent="נוסף ✓"};
+ $("aplall").onclick=()=>{REAL.forEach(addP);save();clubV();$("aplall").textContent="נוספו ✓"};
+ $("aprs").onclick=()=>{S.prices={};document.querySelectorAll("[data-pr]").forEach(e=>{const v=Math.max(0,Math.floor(+e.value)||0);PACKS[+e.dataset.pr].p=v;S.prices[+e.dataset.pr]=v});save();shop();$("aprs").textContent="נשמר ✓"};
+ $("arst").onclick=e=>{const b=e.target;if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="לחץ שוב לאישור";return}PACKS.forEach((p,i)=>p.p=DEFP[i]);S={bal:3000000,tk:1,last:0,free:0,club:[],id:1,pin:S.pin};save();shop();clubV();admV()}}
+const SLOTS=["חלוץ","כנף","כנף","קשר","קשר","קשר","מגן","מגן","מגן","מגן","שוער"];
+function autoSq(){const used=new Set(),res=[];SLOTS.forEach(p=>{const c=S.club.filter(x=>x.p===p&&!used.has(x.n)).sort((a,b)=>b.r-a.r)[0];if(c)used.add(c.n);res.push(c?c.id:null)});return res}
+function sqList(){const ids=(S.sqm==="manual"&&S.sq)?S.sq:autoSq();return ids.map(id=>S.club.find(c=>c.id===id)||null)}
+function myTeam(){const t=sqList().filter(Boolean);return{n:t.length,avg:t.length?Math.round(t.reduce((s,c)=>s+c.r,0)/t.length):0}}
+function squadV(){const L=sqList(),man=S.sqm==="manual",t=myTeam();
+ const sl=i=>{const c=L[i];return'<div class="slot'+(c?'':' e')+'" data-s="'+i+'"'+(man?' style="cursor:pointer"':'')+'><b>'+(c?c.r:'—')+'</b>'+(c?c.n:SLOTS[i])+'<br>'+SLOTS[i]+'</div>'};
+ $("squad").innerHTML='<div class="bar"><button class="slant'+(man?' alt':'')+'" id="sqa"><span>⚡ אוטומטי</span></button><button class="slant'+(man?'':' alt')+'" id="sqm"><span>✋ ידני</span></button></div><div class="bar"><b>ההרכב שלך (1-4-3-3)</b><span class="pill">'+t.n+'/11 · דירוג '+t.avg+'</span></div>'+(man?'<div class="hint" style="padding:4px 0">לחץ על עמדה כדי להחליף שחקן</div>':'<div class="hint" style="padding:4px 0">השחקנים הטובים ביותר נבחרים אוטומטית</div>')+'<div class="pitch"><div class="line">'+[1,0,2].map(sl).join("")+'</div><div class="line">'+[3,4,5].map(sl).join("")+'</div><div class="line">'+[6,7,8,9].map(sl).join("")+'</div><div class="line">'+sl(10)+'</div></div>';
+ $("sqa").onclick=()=>{S.sqm="auto";save();squadV()};
+ $("sqm").onclick=()=>{if(S.sqm!=="manual"||!S.sq)S.sq=autoSq();S.sqm="manual";save();squadV()};
+ document.querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>{if(S.sqm==="manual")sqOpen(+e.dataset.s)})}
+function sqOpen(i){const used=new Set(S.sq.filter((x,k)=>k!==i&&x!=null).map(id=>(S.club.find(c=>c.id===id)||{}).n)),L=S.club.filter(c=>c.p===SLOTS[i]&&!used.has(c.n)).sort((a,b)=>b.r-a.r);
+ showMsg("בחר "+SLOTS[i],'<div style="width:100%">'+(L.map(c=>'<div class="row" style="cursor:pointer" onclick="sqPick('+i+','+c.id+')"><div class="r">'+c.r+'</div><div class="i">'+(c.fl||"⚽")+' '+c.n+'</div></div>').join("")||'<div class="hint">אין שחקנים בעמדה הזו</div>')+'</div>')}
+function sqPick(i,id){S.sq[i]=id;save();$("ov").classList.remove("on");squadV()}
+if(S.bpv!==2){S.cl=[];S.bpv=2;save()}
+const CSALT="ori-v1";
+function chk(s){let h=7;for(const ch of s+CSALT)h=(h*31+ch.charCodeAt(0))>>>0;return h.toString(36).slice(-4)}
+function mkCode(t,v){const b=t+Math.random().toString(36).slice(2,5).padEnd(3,"x")+v.toString(36);return("ORI-"+b+"-"+chk(b)).toUpperCase()}
+function redeem(){const raw=$("codein").value.trim().toLowerCase(),m=raw.match(/^ori-([a-z0-9]{5,})-([a-z0-9]{1,4})$/),out=$("codemsg");
+ if(!m||chk(m[1])!==m[2]){out.textContent="קוד לא תקין";return}
+ S.cu=S.cu||[];if(S.cu.includes(raw)){out.textContent="הקוד כבר מומש בדפדפן הזה";return}
+ const t=m[1][0],v=parseInt(m[1].slice(4),36);let msg="";
+ if(t==="c"){S.bal+=v;msg="+"+f(v)+" מטבעות 🪙"}else if(t==="t"){S.tk+=v;msg="+"+v+" כרטיסים 🎟️"}else if(t==="e"){const hrs=v%1000,disc=Math.floor(v/1000);if(disc<1||disc>90||hrs<1){out.textContent="קוד לא תקין";return}S.ev={t:"איוונט מיוחד",d:"",disc,until:Date.now()+hrs*36e5};msg="איוונט הופעל: "+disc+"% הנחה ל-"+hrs+" שעות 🎉"}else if(t==="p"&&REAL[v]){addP(REAL[v]);msg="קיבלת את "+REAL[v][0]+" ⚽"}else{out.textContent="קוד לא תקין";return}
+ S.cu.push(raw);save();shop();clubV();$("codein").value="";out.textContent="מומש! "+msg}
+$("coder").onclick=redeem;
+function photoUp(){const fl=$("phf").files[0],n=REAL[+$("phs").value][0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=96;c.height=120;const x=c.getContext("2d"),s=Math.max(96/im.width,120/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(96-w)/2,(120-h)/2,w,h);S.photos=S.photos||{};S.photos[n]=c.toDataURL("image/jpeg",.8);save();$("phm").textContent="נשמרה תמונה ל-"+n+" ✓"}catch(e){$("phm").textContent="שגיאה בשמירת התמונה"}};im.src=rd.result};rd.readAsDataURL(fl)}
+function admX(){if(!admOK)return;const opts=REAL.map((z,i)=>'<option value="'+i+'">'+z[0]+' ('+z[1]+')</option>').join("");
+ $("adm").insertAdjacentHTML("beforeend",'<h3 style="color:var(--teal)">מטבע ORI</h3><div class="bar"><button class="mini" id="aori">מטבע ORI שלי: חינם לתמיד</button><button class="mini" id="aorix">בטל</button></div>'
+ +'<h3 style="color:var(--teal)">צור קוד</h3><div class="bar"><select class="inp" id="ct" style="width:110px"><option value="c">מטבעות</option><option value="t">כרטיסים</option><option value="p">שחקן</option></select><input class="inp" id="cv" type="number" placeholder="כמות" style="width:100px"><select class="inp" id="cpl" style="width:170px">'+opts+'</select><button class="mini" id="cmk">צור קוד</button></div><div class="hint" id="cout" style="user-select:all;font-size:18px;color:var(--gold)"></div>'
+ +'<h3 style="color:var(--teal)">תמונת שחקן</h3><div class="bar"><select class="inp" id="phs" style="width:190px">'+opts+'</select><input type="file" accept="image/*" id="phf" class="inp" style="width:190px"></div><div class="hint" id="phm">התמונה נשמרת בדפדפן הזה בלבד. השתמש רק בתמונות שמותר לך להשתמש בהן.</div>');
+ $("aori").onclick=()=>{S.free=9e15;save();shop();freeTick();$("aori").textContent="פעיל ✓"};
+ $("aorix").onclick=()=>{S.free=0;save();shop();freeTick();admV()};
+ $("cmk").onclick=()=>{const t=$("ct").value,v=t==="p"?+$("cpl").value:Math.floor(+$("cv").value);if(!(v>=0)||(t!=="p"&&v<1))return;$("cout").textContent=mkCode(t,v)};
+ $("phf").onchange=photoUp}
+function dopts(i){const pos=DS[i],used=D.t.map(c=>c.n),out=[],tiers=[[70,79,48],[80,87,30],[88,93,16],[94,98,5.99],[99,99,.01]];let g=0;
+ while(out.length<3&&g++<60){let x=Math.random()*100,a=0,t=tiers[0];for(const z of tiers){a+=z[2];if(x<a){t=z;break}}
+  const pool=REAL.filter(z=>z[2]===pos&&z[1]>=t[0]&&z[1]<=t[1]&&!used.includes(z[0])&&!out.some(o=>o.n===z[0]));
+  if(pool.length&&Math.random()<.6){const z=pk(pool);out.push({id:0,n:z[0],r:z[1],p:pos,fl:z[3]})}
+  else{const lo=Math.min(t[0],80),hi=Math.min(t[1],87),n=pk(FN)+" "+pk(LN);if(used.includes(n)||out.some(o=>o.n===n))continue;out.push({id:0,n,r:lo+Math.floor(Math.random()*(hi-lo+1)),p:pos,fl:"⚽"})}}
+ return out}
+const WH=[["20K",30,"c",20000,"20,000 🪙"],["50K",25,"c",50000,"50,000 🪙"],["100K",15,"c",100000,"100,000 🪙"],["🎟️",12,"t",1,"כרטיס זהב"],["בסיס",8,"p",4,"חבילת בסיס"],["זהב",5,"p",5,"חבילת זהב"],["1M",4,"c",1000000,"1,000,000 🪙"],["רייס",1,"r",0,"דקלן רייס (99) 👑"]];
+let wrot=0,wspin=false;
+function wheelV(){const ready=Date.now()-(S.wl||0)>=DAY,pt=(a,r)=>[100+r*Math.cos(a*Math.PI/180),100+r*Math.sin(a*Math.PI/180)],cols=["#7a5a08","#1d3b57"],left=S.wl?S.wl+DAY-Date.now():0;
+ const sl=WH.map((w,i)=>{const a0=i*45-90,p0=pt(a0,95),p1=pt(a0+45,95),pm=pt(a0+22.5,60);return'<path d="M100 100L'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+'A95 95 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'Z" fill="'+cols[i%2]+'" stroke="#ffd24a" stroke-width="1.5"/><text x="'+pm[0].toFixed(1)+'" y="'+pm[1].toFixed(1)+'" fill="#fff" font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate('+(a0+112.5)+' '+pm[0].toFixed(1)+' '+pm[1].toFixed(1)+')">'+w[0]+'</text>'}).join("");
+ $("wheel").innerHTML='<div class="bar"><b>🎡 גלגל המזל</b></div><div style="position:relative;width:270px;max-width:80%;margin:14px auto"><div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:30px;z-index:2">🔻</div><svg id="wsvg" viewBox="0 0 200 200" style="width:100%;transform:rotate('+wrot+'deg);transition:transform 4s cubic-bezier(.12,.7,.1,1);border-radius:50%;box-shadow:0 0 30px #ffd24a55">'+sl+'<circle cx="100" cy="100" r="9" fill="#ffd24a"/></svg></div><div style="text-align:center"><button class="slant" id="wfree" '+(ready&&!wspin?'':'disabled')+'><span>'+(ready?'סיבוב חינם':'עוד '+Math.ceil(left/36e5)+' שעות')+'</span></button> <button class="slant alt" id="wpaid"><span>סיבוב ב-50,000 🪙</span></button></div><table style="margin-top:14px">'+WH.map(w=>'<tr><td>'+w[4]+'</td><td>'+w[1]+'%</td></tr>').join("")+'</table>';
+ $("wfree").onclick=()=>wgo(false);$("wpaid").onclick=()=>wgo(true)}
+function wgo(paid){if(wspin)return;const ready=Date.now()-(S.wl||0)>=DAY;if(!paid&&!ready)return;if(paid){if(S.bal<5e4)return;S.bal-=5e4}else S.wl=Date.now();save();shop();
+ let x=Math.random()*100,a=0,i=0;for(let k=0;k<WH.length;k++){a+=WH[k][1];if(x<a){i=k;break}}
+ wspin=true;wrot=(Math.floor(wrot/360)+6)*360+(360-(i*45+22.5));const s=$("wsvg");if(s)s.style.transform="rotate("+wrot+"deg)";
+ setTimeout(()=>{wspin=false;const w=WH[i];confetti();
+  if(w[2]==="c"){S.bal+=w[3];save();showMsg("גלגל המזל",'<div class="hint" style="color:var(--gold);font-size:28px;font-weight:800">+'+f(w[3])+' 🪙</div>'+(w[3]<=50000?'<div class="hint">בפעם הבאה יצא יותר טוב! 🍀</div>':''))}
+  else if(w[2]==="t"){S.tk+=w[3];save();showMsg("גלגל המזל",'<div class="hint" style="color:var(--gold);font-size:28px;font-weight:800">🎟️ כרטיס זהב</div>')}
+  else if(w[2]==="r"){const z=REAL.find(q=>q[0]==="דקלן רייס");showCards("גלגל המזל: "+z[0]+" 👑",[{id:S.id++,r:z[1],n:z[0],p:z[2],fl:z[3]}])}
+  else{const p=PACKS[w[3]];showCards("גלגל המזל: "+p.n,Array.from({length:p.k},()=>mk(p)))}
+  wheelV()},4200)}
+let psort="def",wasEv=false;
+const evOn=()=>S.ev&&S.ev.until>Date.now(),evF=()=>evOn()?1-(S.ev.disc||0)/100:1;
+function baseOrd(){return(S.ord&&S.ord.length===PACKS.length)?[...S.ord]:PACKS.map((p,i)=>i)}
+function ordIdx(){const ix=baseOrd();if(psort==="asc")ix.sort((a,b)=>PACKS[a].p-PACKS[b].p);if(psort==="desc")ix.sort((a,b)=>PACKS[b].p-PACKS[a].p);if(psort==="cards")ix.sort((a,b)=>PACKS[b].k-PACKS[a].k||PACKS[a].p-PACKS[b].p);return ix}
+function psUI(){document.querySelectorAll("[data-ps]").forEach(b=>b.classList.toggle("on",b.dataset.ps===psort))}
+document.querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>{psort=b.dataset.ps;shop()});
+function evUI(){const b=$("evbar");if(!b)return;const on=!!evOn();if(wasEv!==on){wasEv=on;shop()}if(!on){b.hidden=true;return}b.hidden=false;const l=S.ev.until-Date.now();b.innerHTML='<div><b>🎉 '+S.ev.t+'</b><small>'+(S.ev.d?S.ev.d+' · ':'')+(S.ev.disc?'הנחה '+S.ev.disc+'% על כל החבילות · ':'')+'נשארו '+Math.floor(l/36e5)+':'+String(Math.floor(l%36e5/6e4)).padStart(2,"0")+':'+String(Math.floor(l%6e4/1e3)).padStart(2,"0")+'</small></div>'}
+setInterval(evUI,1000);
+function admY(){if(!admOK)return;
+ $("adm").insertAdjacentHTML("beforeend",'<h3 style="color:var(--teal)">איוונט</h3><div class="bar"><input class="inp" id="evt" placeholder="כותרת" style="width:150px"><input class="inp" id="evd" placeholder="טקסט" style="width:200px"></div><div class="bar"><input class="inp" id="evp" type="number" placeholder="הנחה %" style="width:100px"><input class="inp" id="evh" type="number" placeholder="שעות" style="width:100px"><button class="mini" id="evon">הפעל</button><button class="mini" id="evoff">עצור</button><button class="mini" id="evcode">צור קוד איוונט</button></div><div class="hint" id="evout" style="user-select:all;color:var(--gold)">'+(evOn()?'פעיל: '+S.ev.t:'')+'</div>'
+ +'<h3 style="color:var(--teal)">סדר חבילות</h3>'+baseOrd().map((i,k)=>'<div class="row"><div class="i">'+PACKS[i].n+'</div><button class="mini" data-up="'+k+'">▲</button><button class="mini" data-dn="'+k+'">▼</button></div>').join(""));
+ $("evon").onclick=()=>{const disc=clamp(Math.floor(+$("evp").value)||0,0,90),h=Math.max(1,Math.floor(+$("evh").value)||24);S.ev={t:$("evt").value.trim()||"איוונט מיוחד",d:$("evd").value.trim(),disc,until:Date.now()+h*36e5};save();shop();admV()};
+ $("evoff").onclick=()=>{S.ev=null;save();shop();admV()};
+ $("evcode").onclick=()=>{const disc=clamp(Math.floor(+$("evp").value)||0,1,90),h=clamp(Math.floor(+$("evh").value)||24,1,999);$("evout").textContent=mkCode("e",disc*1000+h)};
+ document.querySelectorAll("[data-up],[data-dn]").forEach(b=>b.onclick=()=>{const o=baseOrd(),up=b.dataset.up!=null,k=+(up?b.dataset.up:b.dataset.dn),j=up?k-1:k+1;if(j<0||j>=o.length)return;[o[k],o[j]]=[o[j],o[k]];S.ord=o;save();shop();admV()})}
+function confetti(){const cs=["#ffd24a","#2de2c8","#ff5c8a","#7aa8ff","#ffffff"];for(let k=0;k<70;k++){const e=document.createElement("i");e.className="cf";e.style.left=Math.random()*100+"vw";e.style.background=cs[k%5];e.style.animationDelay=Math.random()*.6+"s";e.style.animationDuration=(2+Math.random()*1.5)+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}}
+if(S.opp)S.opp.forEach((o,i)=>{if(OPP[i]){OPP[i][1]=o[0];OPP[i][2]=o[1]}});
+function admZ(){if(!admOK)return;const vv=S.club.reduce((s,c)=>s+val(c.r),0);
+ $("adm").insertAdjacentHTML("beforeend",'<h3 style="color:var(--teal)">שחקן מותאם</h3><div class="bar"><input class="inp" id="cpn" placeholder="שם" style="width:120px"><input class="inp" id="cpr" type="number" placeholder="דירוג" style="width:80px"><select class="inp" id="cpp" style="width:90px"><option>חלוץ</option><option>כנף</option><option>קשר</option><option>מגן</option><option>שוער</option></select><input class="inp" id="cpf" placeholder="דגל" style="width:60px"><button class="mini" id="cpa">הוסף</button></div>'
+ +'<h3 style="color:var(--teal)">סטטיסטיקה ושליטה</h3><div class="bar"><span class="pill">שחקנים: '+S.club.length+'</span><span class="pill">שווי מועדון: '+f(vv)+'</span><span class="pill">ניצחונות: '+(S.w||0)+'</span><span class="pill">כרטיסים: '+S.tk+'</span></div>'
+ +'<div class="bar"><input class="inp" id="cwn" type="number" placeholder="ניצחונות" style="width:100px"><button class="mini" id="cws">קבע ניצחונות</button><input class="inp" id="ctk" type="number" placeholder="כרטיסים" style="width:100px"><button class="mini" id="cts">קבע כרטיסים</button></div>'
+ +'<div class="bar"><button class="mini" id="cwl">אפס גלגל</button><button class="mini" id="cdt">אפס כרטיס יומי</button><button class="mini" id="ccl">מחק את כל השחקנים</button></div>'
+ +'<h3 style="color:var(--teal)">קבוצות במשחקים (דירוג · פרס)</h3>'+OPP.map((o,i)=>'<div class="row"><div class="i">'+o[0]+'</div><input class="inp" style="width:70px" type="number" data-or="'+i+':r" value="'+o[1]+'"><input class="inp" style="width:100px" type="number" data-or="'+i+':p" value="'+o[2]+'"></div>').join("")+'<div class="bar"><button class="mini" id="copr">שמור קבוצות</button></div>');
+ $("cpa").onclick=()=>{const n=$("cpn").value.trim(),r=Math.floor(+$("cpr").value);if(!n||!(r>=1&&r<=99))return;S.club.push({id:S.id++,r,n,p:$("cpp").value,fl:$("cpf").value.trim()||"⚽"});save();clubV();admV()};
+ $("cws").onclick=()=>{const v=Math.floor(+$("cwn").value);if(!(v>=0))return;S.w=v;save();admV()};
+ $("cts").onclick=()=>{const v=Math.floor(+$("ctk").value);if(!(v>=0))return;S.tk=v;save();shop();admV()};
+ $("cwl").onclick=()=>{S.wl=0;save();wheelV();$("cwl").textContent="אופס ✓"};
+ $("cdt").onclick=()=>{S.last=0;save();tick();$("cdt").textContent="אופס ✓"};
+ $("ccl").onclick=e=>{const b=e.target;if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="לחץ שוב לאישור";return}S.club=[];S.sq=null;S.sqm="auto";save();clubV();admV()};
+ $("copr").onclick=()=>{document.querySelectorAll("[data-or]").forEach(e=>{const[i,k]=e.dataset.or.split(":"),v=Math.max(0,Math.floor(+e.value)||0);OPP[+i][k==="r"?1:2]=v});S.opp=OPP.map(o=>[o[1],o[2]]);save();$("copr").textContent="נשמר ✓"}}
+let wasFree=false;
+function freeTick(){const fr=free(),b=$("freebar");b.hidden=!fr;if(fr){const l=S.free-Date.now(),h=Math.floor(l/36e5),m=Math.floor(l%36e5/6e4),x=Math.floor(l%6e4/1e3);$("freeT").textContent=l>1e12?"ללא הגבלה":h+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}if(wasFree!==fr){wasFree=fr;shop()}}
+shop();clubV();tick();freeTick();setInterval(tick,1000);setInterval(freeTick,1000);wheelV();
+</script>
+</body>
+</html>
