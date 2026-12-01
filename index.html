@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ori Packs</title>
+<title>Ori Packs</title><meta name="description" content="משחק חבילות שחקנים וירטואלי: פתיחת חבילות, משחקים, דראפט וגלגל מזל. מטבעות וירטואליים בלבד."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ori Packs"><meta name="theme-color" content="#070b16">
 <style>
 :root{--bg:#070b16;--surf:#0d1426;--line:#1f3a4a;--teal:#2de2c8;--gold:#ffd24a;--tx:#eaf3ff;--mut:#8fa3bd;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
@@ -62,6 +62,7 @@ table{width:100%;border-collapse:collapse}td:last-child{text-align:left;directio
 .chest{margin-top:18px;background:linear-gradient(170deg,#2a2010,#120d05);border:1px solid #8a6a1a;border-radius:20px;padding:16px;text-align:center}.chest h2{color:#f3d27a;margin:8px 0}.chest p{color:#e8dcc0;line-height:1.6;font-size:14px;margin:0}.chest svg{width:210px;max-width:70%}.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}.chip{background:#1a1408;border:1px solid #4a3a14;border-radius:10px;padding:6px 10px;font-size:13px}.chip b{color:var(--gold)}.chip.top{border-color:var(--gold);background:#3a2808}.crow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .match{display:flex;align-items:center;gap:12px;background:linear-gradient(100deg,#101a30,#0a1020);border:1px solid var(--line);clip-path:polygon(0 0,95% 0,100% 18%,100% 100%,5% 100%,0 82%);padding:12px 16px;margin-bottom:10px}.match.last{border-color:var(--gold);background:linear-gradient(100deg,#3a2808,#0a1020)}.mr{background:linear-gradient(160deg,#fff,#cfd6e2);color:#0a0f1c;font-weight:900;font-size:26px;padding:8px 14px;transform:skewX(-8deg);min-width:62px;text-align:center}.mi{flex:1}.mi small{display:block;color:var(--mut);margin-top:4px;font-size:12px}.match .slant{padding:9px 14px}
 .mini.on{background:var(--teal);color:#04101a}
+.col{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ct{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px}.ct.o{border-color:var(--gold)}.ct.n{opacity:.35}
 .cf{position:fixed;top:-14px;width:8px;height:13px;z-index:60;pointer-events:none;animation:cfall 3s linear forwards}@keyframes cfall{to{transform:translateY(110vh) rotate(720deg)}}
 .inp{background:var(--surf);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:8px;width:130px;font-size:14px}
 [hidden]{display:none!important}
@@ -69,8 +70,8 @@ table{width:100%;border-collapse:collapse}td:last-child{text-align:left;directio
 </head>
 <body>
 <main>
-<div class="nav"><div class="logo"><span id="brand">ORI PACKS</span></div><button class="tab on" data-v="shop">חנות</button><button class="tab" data-v="club">המועדון שלי</button><button class="tab" data-v="squad">הרכב</button><button class="tab" data-v="games">משחקים</button><button class="tab lime" data-v="draft">דראפט 🏆</button><button class="tab lime" data-v="battle">באטל פס 🎟️</button></div>
-<div class="bar"><div class="own">בעלים: <input id="owner" value="Ori" maxlength="20"></div><div style="display:flex;gap:6px"><span class="pill"><i class="coin"></i> <span id="bal"></span></span><span class="pill">🎟️ <span id="tk"></span></span></div></div>
+<div class="nav"><div class="logo"><span id="brand">ORI PACKS</span></div><button class="tab on" data-v="shop">חנות</button><button class="tab" data-v="club">המועדון שלי</button><button class="tab" data-v="tasks">משימות</button><button class="tab" data-v="all">כל הקלפים</button><button class="tab" data-v="squad">הרכב</button><button class="tab" data-v="games">משחקים</button><button class="tab lime" data-v="draft">דראפט 🏆</button><button class="tab lime" data-v="battle">באטל פס 🎟️</button><button class="tab" data-v="owner">👑 בעלים</button></div>
+<div class="bar"><div class="own">בעלים: <input id="owner" value="Ori" maxlength="20"></div><div style="display:flex;gap:6px"><span class="pill"><i class="coin"></i> <span id="bal"></span></span><span class="pill">🎟️ <span id="tk"></span></span><button class="mini" id="snd">🔊</button></div></div>
 
 <section id="shop">
 <div class="daily" id="freebar" hidden style="border-color:var(--gold)"><div><b>🪙 מטבע ORI פעיל!</b><small>כל החנות בחינם. נשארו: <span id="freeT"></span></small></div></div>
@@ -90,12 +91,12 @@ table{width:100%;border-collapse:collapse}td:last-child{text-align:left;directio
 </section>
 
 <section id="club" hidden>
-<div class="bar"><b id="cnt"></b><button class="slant" id="chestBtn2"><span>🗝️ פתח תיבת ORI · 1,000,000 🪙</span></button> <button class="mini" id="sellLow">מכור הכל מתחת ל-80</button></div>
+<div class="bar"><b id="cnt"></b><button class="slant" id="chestBtn2"><span>🗝️ פתח תיבת ORI · 1,000,000 🪙</span></button> <button class="mini" id="sellDup">מכור כפולים</button> <button class="mini" id="sellLow">מכור הכל מתחת ל-80</button></div>
 <div id="list"></div>
 </section>
 <section id="squad" hidden><div class="bar"><b>ההרכב הטוב ביותר שלך (1-4-3-2-1)</b><b id="tr" style="color:var(--gold)"></b></div><div class="pitch" id="pitch"></div></section>
 <section id="soon" hidden><div class="hint">בקרוב…</div></section>
-<section id="games" hidden></section><section id="battle" hidden></section><section id="draft" hidden></section><section id="adm" hidden></section>
+<section id="games" hidden></section><section id="battle" hidden></section><section id="draft" hidden></section><section id="tasks" hidden></section><section id="allc" hidden></section><section id="adm" hidden></section>
 <p class="note">כל המטבעות וירטואליים ואין להם ערך כספי. השחקנים בדויים. הסיכויים בכל חבילה הם אלה שהקוד מפעיל בפועל, לכל קלף בנפרד.</p>
 </main>
 
@@ -119,8 +120,8 @@ const PACKS=[
 {n:"חבילת 95+",d:"3 קלפים בחבילה אחת. כל קלף 95 ומעלה.",k:3,tk:40,p:40000000,b:[[95,96,60],[97,98,32],[99,99,8]],c:"#ff6ad5,#6a0dad"}];
 const REAL=[["ליונל מסי",99,"חלוץ","🇦🇷"],["כריסטיאנו רונאלדו",99,"חלוץ","🇵🇹"],["קיליאן אמבפה",97,"חלוץ","🇫🇷"],["ארלינג הולאנד",97,"חלוץ","🇳🇴"],["לאמין ימאל",96,"כנף","🇪🇸"],["ויניסיוס ג׳וניור",96,"כנף","🇧🇷"],["ניימאר",99,"כנף","🇧🇷"],["ג׳וד בלינגהאם",99,"קשר","🇬🇧"],["הארי קיין",94,"חלוץ","🇬🇧"],["רודרי",94,"קשר","🇪🇸"],["קווין דה בראיינה",94,"קשר","🇧🇪"],["פדרי",93,"קשר","🇪🇸"],["לאוטרו מרטינס",92,"חלוץ","🇦🇷"],["ג׳מאל מוסיאלה",92,"קשר","🇩🇪"],["בוקאיו סאקה",92,"כנף","🇬🇧"],["לוקה מודריץ׳",91,"קשר","🇭🇷"],["ראפיניה",99,"כנף","🇧🇷"],["סון הונג מין",90,"כנף","🇰🇷"],["וירג׳יל ואן דייק",90,"בלם","🇳🇱"],["תיבו קורטואה",90,"שוער","🇧🇪"],["אליסון",90,"שוער","🇧🇷"],["פלוריאן וירץ",89,"קשר","🇩🇪"],["ג׳ושוע קימיך",89,"קשר","🇩🇪"],["אוסמן דמבלה",89,"כנף","🇫🇷"],["ניקולו ברלה",88,"קשר","🇮🇹"],["טרנט אלכסנדר-ארנולד",88,"מגן","🇬🇧"],["מרטין אודגור",88,"קשר","🇳🇴"],["רפאל ליאו",87,"כנף","🇵🇹"],["גאבי",86,"קשר","🇪🇸"],["אורליין צ׳ואמני",86,"קשר","🇫🇷"],["ניקו שלוטרבק",99,"בלם","🇩🇪"],["דקלן רייס",99,"קשר","🇬🇧"],["ויטיניה",99,"קשר","🇵🇹"],["רובן דיאש",91,"בלם","🇵🇹"],["ויליאם סליבה",90,"בלם","🇫🇷"],["מרקיניוס",89,"בלם","🇧🇷"],["אנטוניו רודיגר",88,"בלם","🇩🇪"],["יושקו גווארדיול",88,"בלם","🇭🇷"],["אלסנדרו בסטוני",87,"בלם","🇮🇹"],["אדר מיליטאו",87,"בלם","🇧🇷"],["רונלד ארוחו",86,"בלם","🇺🇾"],["ג׳ון סטונס",85,"בלם","🇬🇧"],["גלייסון ברמר",85,"בלם","🇧🇷"],["איבראהימה קונאטה",84,"בלם","🇫🇷"],["סרחיו ראמוס",84,"בלם","🇪🇸"],["תיאגו סילבה",82,"בלם","🇧🇷"],["רפאל וראן",80,"בלם","🇫🇷"],["הארי מגווייר",78,"בלם","🇬🇧"],["תיאו הרננדס",87,"מגן","🇫🇷"],["ז׳ואאו קנסלו",87,"מגן","🇵🇹"],["ז׳ול קונדה",86,"מגן","🇫🇷"],["אלפונסו דייויס",86,"מגן","🇨🇦"],["דני קרבחאל",85,"מגן","🇪🇸"],["קייל ווקר",82,"מגן","🇬🇧"],["ז׳ורדי אלבה",79,"מגן","🇪🇸"],["מרסלו",78,"מגן","🇧🇷"],["סנדרו טונאלי",85,"קשר","🇮🇹"],["חביצ׳ה קוואראצחליה",84,"כנף","🇬🇪"],["אלכסיס מק אליסטר",83,"קשר","🇦🇷"],["דנזל דומפריס",82,"מגן","🇳🇱"],["אנגולו קאנטה",79,"קשר","🇫🇷"],["ראחים סטרלינג",79,"כנף","🇬🇧"],["רומלו לוקאקו",78,"חלוץ","🇧🇪"],["פול פוגבה",77,"קשר","🇫🇷"],["אנחל די מריה",76,"כנף","🇦🇷"]];
 const FN=["יובל","נועם","אורי","דניאל","איתן","רועי","תומר","עידו","ליאור","גל","אלון","מאור"],LN=["כהן","לוי","ברק","שמש","דגן","אביב","רון","פלד","זהבי","סער","נחום","הדר"],PS=["חלוץ","קשר","מגן","שוער","כנף","בלם"];
-const DAY=864e5,KEY="goldpacks_v5";
-let S={bal:0,tk:0,last:0,free:0,club:[],id:1},Q=PACKS.map(()=>1);
+const DAY=864e5,KEY="goldpacks_v6";
+let S={bal:100000,tk:0,last:0,free:0,club:[],id:1},Q=PACKS.map(()=>1);
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const $=i=>document.getElementById(i),f=n=>n.toLocaleString("en-US"),pk=a=>a[Math.floor(Math.random()*a.length)];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -156,7 +157,7 @@ function clubV(){
 $("all").onclick=()=>document.querySelectorAll("#cards .card").forEach((c,i)=>setTimeout(()=>c.classList.add("flip"),i*150));
 $("close").onclick=()=>$("ov").classList.remove("on");
 $("sellLow").onclick=()=>{const low=S.club.filter(c=>c.r<80);if(!low.length)return;S.bal+=low.reduce((s,c)=>s+val(c.r),0);S.club=S.club.filter(c=>c.r>=80);save();shop();clubV()};
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));const v=t.dataset.v;$("shop").hidden=v!=="shop";$("club").hidden=v!=="club";$("squad").hidden=v!=="squad";$("games").hidden=v!=="games";$("battle").hidden=v!=="battle";$("draft").hidden=v!=="draft";$("adm").hidden=v!=="owner";$("soon").hidden=true;if(v==="squad")squadV();if(v==="games")gamesV();if(v==="battle")battleV();if(v==="draft")draftV();if(v==="owner")admV()});
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));const v=t.dataset.v;$("shop").hidden=v!=="shop";$("club").hidden=v!=="club";$("squad").hidden=v!=="squad";$("games").hidden=v!=="games";$("battle").hidden=v!=="battle";$("draft").hidden=v!=="draft";$("adm").hidden=v!=="owner";$("tasks").hidden=v!=="tasks";$("allc").hidden=v!=="all";$("soon").hidden=true;if(v==="squad")squadV();if(v==="games")gamesV();if(v==="battle")battleV();if(v==="draft")draftV();if(v==="owner")admV();if(v==="tasks")tasksV();if(v==="all")allV()});
 $("claim").onclick=()=>{if(Date.now()-S.last>=DAY){S.tk++;S.last=Date.now();save();shop();tick()}};
 function tick(){const left=S.last+DAY-Date.now(),b=$("claim"),s=b.firstElementChild;
  if(left<=0){b.disabled=false;s.textContent="קבל כרטיס"}
@@ -252,7 +253,7 @@ function admBase(){const el=$("adm");
  $("apladd").onclick=()=>{addP(REAL[+$("apl").value]);save();clubV();$("apladd").textContent="נוסף ✓"};
  $("aplall").onclick=()=>{REAL.forEach(addP);save();clubV();$("aplall").textContent="נוספו ✓"};
  $("aprs").onclick=()=>{S.prices={};document.querySelectorAll("[data-pr]").forEach(e=>{const v=Math.max(0,Math.floor(+e.value)||0);PACKS[+e.dataset.pr].p=v;S.prices[+e.dataset.pr]=v});save();shop();$("aprs").textContent="נשמר ✓"};
- $("arst").onclick=e=>{const b=e.target;if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="לחץ שוב לאישור";return}PACKS.forEach((p,i)=>p.p=DEFP[i]);S={bal:0,tk:0,last:0,free:0,club:[],id:1,pin:S.pin};save();shop();clubV();admV()}}
+ $("arst").onclick=e=>{const b=e.target;if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="לחץ שוב לאישור";return}PACKS.forEach((p,i)=>p.p=DEFP[i]);S={bal:100000,tk:0,last:0,free:0,club:[],id:1,pin:S.pin};save();shop();clubV();admV()}}
 const SLOTS=["חלוץ","כנף","כנף","קשר","קשר","קשר","מגן","מגן","בלם","בלם","שוער"];
 function autoSq(){const used=new Set(),res=[];SLOTS.forEach(p=>{const c=S.club.filter(x=>x.p===p&&!used.has(x.n)).sort((a,b)=>b.r-a.r)[0];if(c)used.add(c.n);res.push(c?c.id:null)});return res}
 function sqList(){const ids=(S.sqm==="manual"&&S.sq)?S.sq:autoSq();return ids.map(id=>S.club.find(c=>c.id===id)||null)}
@@ -381,6 +382,28 @@ function admW(){if(!admOK)return;
  $("wbs").onclick=()=>{$("wbk").value=JSON.stringify(S)};
  $("wbr").onclick=()=>{try{const o=JSON.parse($("wbk").value);if(!o||typeof o!=="object"||!Array.isArray(o.club))throw 0;S=Object.assign({bal:0,tk:0,last:0,free:0,club:[],id:1},o);save();shop();clubV();$("wbr").textContent="שוחזר ✓"}catch(e){$("wbr").textContent="גיבוי לא תקין"}};
  $("wpb").onclick=()=>{const v=$("wpin").value.trim();if(!v)return;S.pin=v;save();$("wpb").textContent="נשמר ✓"}}
+const di=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+function ensureMt(){const d=di();if(!S.mt||S.mt.d!==d)S.mt={d,packs:0,spins:0,w0:S.w||0,cl:[]}}
+function mt(k,n){ensureMt();S.mt[k]+=n;save()}
+const _op=open;open=function(i,m){const b=S.club.length;_op(i,m);if(S.club.length>b)mt("packs",m==="t"?1:Q[i])};
+const _wg=wgo;wgo=function(p){const b=wspin;_wg(p);if(!b&&wspin)mt("spins",1)};
+const _wg2=wgo2;wgo2=function(p){const b=w2spin;_wg2(p);if(!b&&w2spin)mt("spins",1)};
+const TKS=[["פתח 3 חבילות",t=>t.packs,3,"c",50000],["נצח משחק אחד",t=>(S.w||0)-t.w0,1,"c",50000],["סובב גלגל פעם אחת",t=>t.spins,1,"t",1],["נצח 3 משחקים",t=>(S.w||0)-t.w0,3,"c",100000],["פתח 10 חבילות",t=>t.packs,10,"c",150000]];
+function tasksV(){ensureMt();const t=S.mt,today=di(),st=S.st||{last:-9,n:0},can=st.last!==today,nxt=can?(st.last===today-1?st.n+1:1):st.n,dd=((nxt-1)%7)+1;
+ $("tasks").innerHTML='<div class="daily"><div><b>🔥 רצף כניסות: '+st.n+' ימים</b><small>'+(can?'היום: יום '+nxt+' · '+f(10000*dd)+' 🪙'+(dd===7?' + כרטיס + שחקן 90 ומעלה':''):'אספת היום. חזור מחר')+'</small></div><button class="slant" id="stk" '+(can?'':'disabled')+'><span>אסוף</span></button></div><div class="bar"><b>משימות יומיות</b></div>'+TKS.map((k,i)=>{const cur=k[1](t),ok=cur>=k[2],got=t.cl.includes(i);return'<div class="match"><div class="mr">'+Math.min(cur,k[2])+'/'+k[2]+'</div><div class="mi"><b>'+k[0]+'</b><small>פרס: '+(k[3]==="c"?f(k[4])+' 🪙':'🎟️ כרטיס')+'</small></div><button class="slant" data-tk="'+i+'" '+(ok&&!got?'':'disabled')+'><span>'+(got?'✓':ok?'קבל':'🔒')+'</span></button></div>'}).join("")+'<div class="hint">📲 להוספה למסך הבית: בספארי לחץ על שיתוף ואז על הוספה למסך הבית</div>';
+ $("stk").onclick=streakClaim;
+ document.querySelectorAll("[data-tk]").forEach(b=>b.onclick=()=>{const i=+b.dataset.tk,k=TKS[i];ensureMt();if(S.mt.cl.includes(i)||k[1](S.mt)<k[2])return;S.mt.cl.push(i);if(k[3]==="c")S.bal+=k[4];else S.tk+=k[4];save();shop();confetti();showMsg("משימה הושלמה!",'<div class="hint" style="color:var(--gold);font-size:24px;font-weight:800">'+(k[3]==="c"?'+'+f(k[4])+' 🪙':'🎟️ כרטיס זהב')+'</div>');tasksV()})}
+function streakClaim(){const today=di(),st=S.st||{last:-9,n:0};if(st.last===today)return;const n=st.last===today-1?st.n+1:1;S.st={last:today,n};const d=((n-1)%7)+1,coins=10000*d;S.bal+=coins;let msg='+'+f(coins)+' 🪙';
+ if(d===7){S.tk+=1;const z=pk(REAL.filter(q=>q[1]>=90));S.club.push({id:S.id++,r:z[1],n:z[0],p:z[2],fl:z[3]});msg+=' + 🎟️ כרטיס + '+z[0]+' ('+z[1]+')'}
+ save();shop();clubV();confetti();showMsg("רצף כניסות: יום "+n,'<div class="hint" style="color:var(--gold);font-size:22px;font-weight:800">'+msg+'</div>');tasksV()}
+function allV(){const own=new Set(S.club.map(c=>c.n)),L=[...REAL].sort((a,b)=>b[1]-a[1]),k=L.filter(z=>own.has(z[0])).length;
+ $("allc").innerHTML='<div class="bar"><b>כל הקלפים</b><span class="pill">'+k+'/'+L.length+'</span></div><div class="col">'+L.map(z=>'<div class="ct '+(own.has(z[0])?'o':'n')+'"><b style="font-size:18px;color:var(--gold)">'+z[1]+'</b><div>'+z[3]+'</div><div>'+z[0]+'</div><small style="color:var(--mut)">'+z[2]+'</small></div>').join("")+'</div>'}
+$("sellDup").onclick=()=>{const best=new Map();S.club.forEach(c=>{const b=best.get(c.n);if(!b||c.r>b.r)best.set(c.n,c)});const keep=new Set([...best.values()].map(c=>c.id)),sell=S.club.filter(c=>!keep.has(c.id));if(!sell.length)return;S.bal+=sell.reduce((s,c)=>s+val(c.r),0);S.club=S.club.filter(c=>keep.has(c.id));if(S.sq)S.sq=S.sq.map(id=>keep.has(id)?id:null);save();shop();clubV()};
+let AC;function tone(fr,at,d,v){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+at;o.type="triangle";o.frequency.value=fr;g.gain.setValueAtTime(v||.08,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d)}catch(e){}}
+const _cf=confetti;confetti=function(){_cf();if(!S.mute)[523,659,784,1047].forEach((fr,i)=>tone(fr,i*.12,.25))};
+new MutationObserver(()=>{if(S.mute)return;const n=document.querySelectorAll("#cards .card").length;for(let i=0;i<n;i++)setTimeout(()=>tone(440+Math.min(i,8)*55,0,.12,.06),150+Math.min(i*150,2000))}).observe($("cards"),{childList:true});
+$("snd").textContent=S.mute?"🔇":"🔊";$("snd").onclick=()=>{S.mute=!S.mute;save();$("snd").textContent=S.mute?"🔇":"🔊"};
+try{const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d");x.fillStyle="#0c1426";x.fillRect(0,0,180,180);x.fillStyle="#ffd24a";x.beginPath();x.arc(90,90,62,0,7);x.fill();x.fillStyle="#7a5a08";x.font="900 80px Georgia,serif";x.textAlign="center";x.textBaseline="middle";x.fillText("O",90,94);const l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.appendChild(l)}catch(e){}
 let wasFree=false;
 function freeTick(){const fr=free(),b=$("freebar");b.hidden=!fr;if(fr){const l=S.free-Date.now(),h=Math.floor(l/36e5),m=Math.floor(l%36e5/6e4),x=Math.floor(l%6e4/1e3);$("freeT").textContent=l>1e12?"ללא הגבלה":h+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}if(wasFree!==fr){wasFree=fr;shop()}}
 shop();clubV();tick();freeTick();setInterval(tick,1000);setInterval(freeTick,1000);wheelV();wheel2V();$("chestBtn2").onclick=()=>$("chestBtn").click();
